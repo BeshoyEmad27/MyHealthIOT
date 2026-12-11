@@ -1,0 +1,11 @@
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+torch>=2.2
+matplotlib>=3.8
+seaborn>=0.13
+jupyter
+nbformat
+nbconvert
+ipykernel
+streamlit>=1.50

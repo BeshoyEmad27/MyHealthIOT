@@ -1,0 +1,8 @@
+step,rows_remaining
+raw,70000
+drop duplicates (ignoring id),69976
+"height in [120,220] cm",69923
+"weight in [30,200] kg",69916
+"ap_hi in [70,250]",69689
+"ap_lo in [40,200]",68694
+ap_hi > ap_lo,68591
