@@ -74,8 +74,7 @@ if page == "Overview":
              "on exactly the same split.")
     a, b, c, d = st.columns(4)
     a.metric("Paper MLP accuracy", f"{metrics['paper']['accuracy']:.2%}")
-    b.metric("Baseline accuracy", f"{metrics['baseline']['accuracy']:.2%}",
-             f"{(metrics['baseline']['accuracy'] - metrics['paper']['accuracy']) * 100:+.2f} pt vs paper MLP")
+    b.metric("Baseline accuracy", f"{metrics['baseline']['accuracy']:.2%}")
     c.metric("Paper MLP parameters", "10,306")
     d.metric("Baseline parameters", "226")
     st.info("The two models tie. A model about 45× larger gives no measurable gain, which suggests the 11 input features, "
