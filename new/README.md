@@ -6,12 +6,22 @@ trained on the Kaggle Cardiovascular Disease dataset (70,000 patients) and compa
 
 - `HealthAIoT_Project.ipynb`: the full analysis (paper, data, cleaning, models, results)
 - `report.md`: the written report
+- `streamlit_app.py`: interactive demo app; `models/` holds the trained weights it loads
 
-## Run the notebook
-
-Open it in Google Colab and choose *Runtime > Run all* (the dataset is downloaded automatically), or locally:
+## Run the app
 
 ```
 pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+The first run without `models/` trains both models (about a minute) and saves them; later runs load them.
+
+## Run the notebook
+
+Open it in Google Colab and choose *Runtime > Run all*, or locally:
+
+```
+pip install -r requirements-notebook.txt
 jupyter notebook HealthAIoT_Project.ipynb
 ```
