@@ -21,3 +21,16 @@ Faculty: ______ · Course: ______ · Team no.: ______ · Members (name, ID): ___
 Cardiovascular Disease dataset (Kaggle; file `cardio_train.csv`). 70,000 patient records; 11 features (age, gender, height, weight, systolic and diastolic BP, cholesterol, glucose, smoking, alcohol, activity) and the binary target `cardio` (50.0 % / 50.0 %). Different task domain and data from the paper's dataset; ≥ 2,000 records; public. *(Team to confirm it was not used in course sections.)*
 
 After cleaning: **68,591** records (98.0 %). Split (stratified, seed 42): train **41,154** (60.0 %) · validation **8,231** (12.0 %) · test **19,206** (28.0 %). CVD prevalence is 49.5 % in each split.
+
+## 4. Preprocessing
+| Step | Rows removed | Remaining |
+|---|---|---|
+| Raw | – | 70,000 |
+| Duplicates (ignoring `id`) | 24 | 69,976 |
+| Height outside 120–220 cm | 53 | 69,923 |
+| Weight outside 30–200 kg | 7 | 69,916 |
+| Systolic BP outside 70–250 | 227 | 69,689 |
+| Diastolic BP outside 40–200 | 995 | 68,694 |
+| Systolic ≤ diastolic | 103 | 68,591 |
+
+Other steps: `id` dropped; age days→years (÷365.25); gender recoded 0/1; cholesterol and glucose kept ordinal; StandardScaler fitted **on the training set only**; **no SMOTE** because classes are balanced. Cleaning thresholds are fixed physiological limits chosen before any modelling, so applying them before the split does not leak information. Seed 42 for split, initialisation and shuffling.
