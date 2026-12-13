@@ -49,3 +49,29 @@ Baseline: `Linear(11,16) → ReLU → Linear(16,2)`, Adam lr 1e-3, no BN/dropout
 | Leaky ReLU slope, BN order | not reported | 0.01, Linear→BN→Act |
 
 Because of the 21→11 input change and the missing SMOTE step this is an **adapted implementation**.
+
+## 6. Results
+Test set, evaluated once per model.
+
+| Model | Dataset | Accuracy | Macro P | Macro R | Macro F1 |
+|---|---|---|---|---|---|
+| Paper (reported) | CDC Diabetes | 0.7830 | – | – | 0.7719* |
+| Our paper-MLP | Cardio | 0.7282 | 0.7286 | 0.7280 | 0.7279 |
+| Our baseline | Cardio | 0.7283 | 0.7286 | 0.7280 | 0.7280 |
+
+\*averaging not stated in the paper; different dataset, so not a controlled comparison.
+
+Per class:
+
+| Model | Class | Precision | Recall | F1 | Support |
+|---|---|---|---|---|---|
+| Paper-MLP | No CVD | 0.7217 | 0.7519 | 0.7365 | 9,703 |
+| Paper-MLP | CVD | 0.7354 | 0.7040 | 0.7194 | 9,503 |
+| Baseline | No CVD | 0.7218 | 0.7518 | 0.7365 | 9,703 |
+| Baseline | CVD | 0.7354 | 0.7042 | 0.7195 | 9,503 |
+
+Confusion matrices (rows = true, cols = predicted):
+Paper-MLP `[[7296, 2407], [2813, 6690]]` · Baseline `[[7295, 2408], [2811, 6692]]`. ROC-AUC 0.7959 for both.
+Figures: learning curves and confusion matrices in sections 3.3 and 3.4 of the notebook.
+
+Supplementary (3 model seeds, same split; no decision depends on it): paper-MLP accuracy 0.7274 ± 0.0008, baseline 0.7285 ± 0.0004; ROC-AUC 0.7964 vs 0.7966.
