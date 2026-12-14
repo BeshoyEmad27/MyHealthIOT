@@ -82,8 +82,3 @@ Settings the paper does **not** report (epochs, patience, LeakyReLU slope, Batch
 
 Dataset: *Cardiovascular Disease dataset* (Kaggle, S. Ulianova). Paper: see DOI above. Code in `src/` was written for this course project.
 
-## Team
-
-| Member | Contribution |
-|---|---|
-| [Name] | [what they did] |
