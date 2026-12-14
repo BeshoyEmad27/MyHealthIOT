@@ -1,0 +1,341 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1740" viewBox="0 0 1200 1740" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4A5568"/>
+    </marker>
+    <marker id="arrs" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#718096"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #1A202C; }
+      .subtitle { font-size: 14px; fill: #4A5568; }
+      .section { font-size: 15px; font-weight: 700; fill: #2D3748; letter-spacing: 0.3px; }
+      .hdr { font-size: 14.5px; font-weight: 700; fill: #FFFFFF; }
+      .hdr-r { font-size: 14px; font-weight: 600; fill: #FFFFFF; text-anchor: end; }
+      .body { font-size: 12.5px; fill: #2D3748; text-anchor: middle; }
+      .txt { font-size: 13px; fill: #2D3748; }
+      .note { font-size: 12px; fill: #4A5568; }
+      .colh { font-size: 11px; font-weight: 700; fill: #718096; letter-spacing: 0.6px; }
+      .layer { font-size: 13.5px; font-weight: 600; fill: #1A202C; text-anchor: middle; }
+      .size { font-size: 14px; font-weight: 700; fill: #2D3748; text-anchor: middle; }
+      .ann { font-size: 12.5px; fill: #4A5568; }
+      .mono { font-family: Consolas, Menlo, monospace; font-size: 13px; fill: #1A202C; }
+      .th { font-size: 12.5px; font-weight: 700; fill: #4A5568; text-anchor: middle; }
+      .td { font-size: 13.5px; fill: #1A202C; text-anchor: middle; }
+      .left { text-anchor: start; }
+      .hp { font-size: 13px; fill: #2D3748; }
+      .hpv { font-size: 13px; fill: #1A202C; text-anchor: middle; font-weight: 600; }
+      .flow { stroke: #4A5568; stroke-width: 2; fill: none; }
+      .flow-s { stroke: #718096; stroke-width: 1.5; fill: none; }
+      .io { fill: #E8EEF7; stroke: #5B7DB1; }
+      .lin { fill: #DCEBFF; stroke: #2F6FDB; }
+      .bn { fill: #EEE4FC; stroke: #7B4FD0; }
+      .act { fill: #DDF3E4; stroke: #2E9B57; }
+      .drop { fill: #FFE9D1; stroke: #D9822B; }
+      .pill { fill: #FFFFFF; stroke: #A0AEC0; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1740" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="30" y="44" class="title">HealthAIoT MLP · Cardiovascular disease prediction · block diagram</text>
+  <text x="30" y="70" class="subtitle">Re-implementation of the diabetes-prediction MLP from Wang et al., Internet of Things (2025), trained on the Kaggle Cardiovascular Disease dataset and compared with a small baseline.</text>
+
+  <!-- ===== 1. Data pipeline ===== -->
+  <text x="30" y="108" class="section">1 · DATA PIPELINE</text>
+
+  <g>
+    <rect x="30" y="122" width="196" height="124" rx="10" fill="#F7FAFC" stroke="#3182CE" stroke-width="1.5"/>
+    <rect x="30" y="122" width="196" height="32" rx="10" fill="#3182CE"/><rect x="30" y="138" width="196" height="16" fill="#3182CE"/>
+    <text x="128" y="143" class="hdr" text-anchor="middle">Raw data</text>
+    <text x="128" y="176" class="body">cardio_train.csv (Kaggle)</text>
+    <text x="128" y="196" class="body">70,000 patients</text>
+    <text x="128" y="216" class="body">11 features + target</text>
+    <text x="128" y="236" class="body">classes 50 % / 50 %</text>
+  </g>
+  <g>
+    <rect x="266" y="122" width="196" height="124" rx="10" fill="#F7FAFC" stroke="#3182CE" stroke-width="1.5"/>
+    <rect x="266" y="122" width="196" height="32" rx="10" fill="#3182CE"/><rect x="266" y="138" width="196" height="16" fill="#3182CE"/>
+    <text x="364" y="143" class="hdr" text-anchor="middle">Cleaning</text>
+    <text x="364" y="176" class="body">24 duplicates removed</text>
+    <text x="364" y="196" class="body">height, weight in range</text>
+    <text x="364" y="216" class="body">BP in range, ap_hi &gt; ap_lo</text>
+    <text x="364" y="236" class="body">→ 68,591 rows (98 %)</text>
+  </g>
+  <g>
+    <rect x="502" y="122" width="196" height="124" rx="10" fill="#F7FAFC" stroke="#3182CE" stroke-width="1.5"/>
+    <rect x="502" y="122" width="196" height="32" rx="10" fill="#3182CE"/><rect x="502" y="138" width="196" height="16" fill="#3182CE"/>
+    <text x="600" y="143" class="hdr" text-anchor="middle">Feature prep</text>
+    <text x="600" y="176" class="body">age: days → years</text>
+    <text x="600" y="196" class="body">gender → 0 / 1</text>
+    <text x="600" y="216" class="body">cholesterol, glucose: 1–3</text>
+    <text x="600" y="236" class="body">11 input features</text>
+  </g>
+  <g>
+    <rect x="738" y="122" width="196" height="124" rx="10" fill="#F7FAFC" stroke="#3182CE" stroke-width="1.5"/>
+    <rect x="738" y="122" width="196" height="32" rx="10" fill="#3182CE"/><rect x="738" y="138" width="196" height="16" fill="#3182CE"/>
+    <text x="836" y="143" class="hdr" text-anchor="middle">Stratified split</text>
+    <text x="836" y="176" class="body">60 : 12 : 28, seed 42</text>
+    <text x="836" y="196" class="body">train 41,154</text>
+    <text x="836" y="216" class="body">validation 8,231</text>
+    <text x="836" y="236" class="body">test 19,206</text>
+  </g>
+  <g>
+    <rect x="974" y="122" width="196" height="124" rx="10" fill="#F7FAFC" stroke="#3182CE" stroke-width="1.5"/>
+    <rect x="974" y="122" width="196" height="32" rx="10" fill="#3182CE"/><rect x="974" y="138" width="196" height="16" fill="#3182CE"/>
+    <text x="1072" y="143" class="hdr" text-anchor="middle">Scaling</text>
+    <text x="1072" y="176" class="body">StandardScaler</text>
+    <text x="1072" y="196" class="body">fit on train only</text>
+    <text x="1072" y="216" class="body">reused for val, test, app</text>
+    <text x="1072" y="236" class="body">no SMOTE (balanced)</text>
+  </g>
+  <line x1="228" y1="184" x2="262" y2="184" class="flow" marker-end="url(#arr)"/>
+  <line x1="464" y1="184" x2="498" y2="184" class="flow" marker-end="url(#arr)"/>
+  <line x1="700" y1="184" x2="734" y2="184" class="flow" marker-end="url(#arr)"/>
+  <line x1="936" y1="184" x2="970" y2="184" class="flow" marker-end="url(#arr)"/>
+
+  <path d="M1072 246 V272 H310" class="flow"/>
+  <line x1="310" y1="272" x2="310" y2="301" class="flow" marker-end="url(#arr)"/>
+  <line x1="890" y1="272" x2="890" y2="301" class="flow" marker-end="url(#arr)"/>
+  <text x="600" y="266" class="note" text-anchor="middle">same scaled features (11) and same split for both models</text>
+
+  <!-- ===== 2a. Paper MLP ===== -->
+  <rect x="30" y="305" width="560" height="565" rx="12" fill="#FAFAFE" stroke="#3B3F8F" stroke-width="1.8"/>
+  <rect x="30" y="305" width="560" height="44" rx="12" fill="#3B3F8F"/><rect x="30" y="329" width="560" height="20" fill="#3B3F8F"/>
+  <text x="50" y="333" class="hdr" font-size="16">2a · Paper MLP (Wang et al., Table 5)</text>
+  <text x="570" y="333" class="hdr-r">10,306 parameters</text>
+
+  <text x="185" y="372" class="colh" text-anchor="middle">LAYER</text>
+  <text x="350" y="372" class="colh" text-anchor="middle">OUTPUT SIZE</text>
+  <text x="400" y="372" class="colh" dx="22">PARAMETERS / SETTINGS</text>
+
+  <rect x="60" y="385" width="250" height="34" rx="7" class="io" stroke-width="1.5"/>
+  <text x="185" y="407" class="layer">Input</text>
+  <rect x="322" y="390" width="56" height="24" rx="12" class="pill"/><text x="350" y="407" class="size">11</text>
+  <text x="400" y="407" class="ann" dx="22">scaled patient features</text>
+  <line x1="185" y1="419" x2="185" y2="432" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="60" y="433" width="250" height="34" rx="7" class="lin" stroke-width="1.5"/>
+  <text x="185" y="455" class="layer">Linear 11 → 128</text>
+  <rect x="322" y="438" width="56" height="24" rx="12" class="pill"/><text x="350" y="455" class="size">128</text>
+  <text x="400" y="455" class="ann" dx="22">11×128 + 128 = 1,536</text>
+  <line x1="185" y1="467" x2="185" y2="480" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="60" y="481" width="250" height="34" rx="7" class="bn" stroke-width="1.5"/>
+  <text x="185" y="503" class="layer">BatchNorm1d</text>
+  <rect x="322" y="486" width="56" height="24" rx="12" class="pill"/><text x="350" y="503" class="size">128</text>
+  <text x="400" y="503" class="ann" dx="22">γ, β = 256</text>
+  <line x1="185" y1="515" x2="185" y2="528" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="60" y="529" width="250" height="34" rx="7" class="act" stroke-width="1.5"/>
+  <text x="185" y="551" class="layer">LeakyReLU</text>
+  <rect x="322" y="534" width="56" height="24" rx="12" class="pill"/><text x="350" y="551" class="size">128</text>
+  <text x="400" y="551" class="ann" dx="22">negative slope 0.01</text>
+  <line x1="185" y1="563" x2="185" y2="576" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="60" y="577" width="250" height="34" rx="7" class="lin" stroke-width="1.5"/>
+  <text x="185" y="599" class="layer">Linear 128 → 64</text>
+  <rect x="322" y="582" width="56" height="24" rx="12" class="pill"/><text x="350" y="599" class="size">64</text>
+  <text x="400" y="599" class="ann" dx="22">128×64 + 64 = 8,256</text>
+  <line x1="185" y1="611" x2="185" y2="624" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="60" y="625" width="250" height="34" rx="7" class="bn" stroke-width="1.5"/>
+  <text x="185" y="647" class="layer">BatchNorm1d</text>
+  <rect x="322" y="630" width="56" height="24" rx="12" class="pill"/><text x="350" y="647" class="size">64</text>
+  <text x="400" y="647" class="ann" dx="22">γ, β = 128</text>
+  <line x1="185" y1="659" x2="185" y2="672" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="60" y="673" width="250" height="34" rx="7" class="act" stroke-width="1.5"/>
+  <text x="185" y="695" class="layer">LeakyReLU</text>
+  <rect x="322" y="678" width="56" height="24" rx="12" class="pill"/><text x="350" y="695" class="size">64</text>
+  <text x="400" y="695" class="ann" dx="22">negative slope 0.01</text>
+  <line x1="185" y1="707" x2="185" y2="720" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="60" y="721" width="250" height="34" rx="7" class="drop" stroke-width="1.5"/>
+  <text x="185" y="743" class="layer">Dropout</text>
+  <rect x="322" y="726" width="56" height="24" rx="12" class="pill"/><text x="350" y="743" class="size">64</text>
+  <text x="400" y="743" class="ann" dx="22">p = 0.24237, training only</text>
+  <line x1="185" y1="755" x2="185" y2="768" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="60" y="769" width="250" height="34" rx="7" class="lin" stroke-width="1.5"/>
+  <text x="185" y="791" class="layer">Linear 64 → 2</text>
+  <rect x="322" y="774" width="56" height="24" rx="12" class="pill"/><text x="350" y="791" class="size">2</text>
+  <text x="400" y="791" class="ann" dx="22">64×2 + 2 = 130</text>
+  <line x1="185" y1="803" x2="185" y2="816" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="60" y="817" width="250" height="34" rx="7" class="io" stroke-width="1.5"/>
+  <text x="185" y="839" class="layer">Softmax</text>
+  <rect x="322" y="822" width="56" height="24" rx="12" class="pill"/><text x="350" y="839" class="size">2</text>
+  <text x="400" y="839" class="ann" dx="22">P(no CVD), P(CVD)</text>
+
+  <!-- ===== 2b. Baseline ===== -->
+  <rect x="610" y="305" width="560" height="565" rx="12" fill="#FFFCF8" stroke="#B5651D" stroke-width="1.8"/>
+  <rect x="610" y="305" width="560" height="44" rx="12" fill="#B5651D"/><rect x="610" y="329" width="560" height="20" fill="#B5651D"/>
+  <text x="630" y="333" class="hdr" font-size="16">2b · Baseline MLP (ours)</text>
+  <text x="1150" y="333" class="hdr-r">226 parameters</text>
+
+  <text x="765" y="372" class="colh" text-anchor="middle">LAYER</text>
+  <text x="930" y="372" class="colh" text-anchor="middle">OUTPUT SIZE</text>
+  <text x="980" y="372" class="colh" dx="22">PARAMETERS / SETTINGS</text>
+
+  <rect x="640" y="385" width="250" height="34" rx="7" class="io" stroke-width="1.5"/>
+  <text x="765" y="407" class="layer">Input</text>
+  <rect x="902" y="390" width="56" height="24" rx="12" class="pill"/><text x="930" y="407" class="size">11</text>
+  <text x="980" y="407" class="ann" dx="22">same scaled features</text>
+  <line x1="765" y1="419" x2="765" y2="432" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="640" y="433" width="250" height="34" rx="7" class="lin" stroke-width="1.5"/>
+  <text x="765" y="455" class="layer">Linear 11 → 16</text>
+  <rect x="902" y="438" width="56" height="24" rx="12" class="pill"/><text x="930" y="455" class="size">16</text>
+  <text x="980" y="455" class="ann" dx="22">11×16 + 16 = 192</text>
+  <line x1="765" y1="467" x2="765" y2="480" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="640" y="481" width="250" height="34" rx="7" class="act" stroke-width="1.5"/>
+  <text x="765" y="503" class="layer">ReLU</text>
+  <rect x="902" y="486" width="56" height="24" rx="12" class="pill"/><text x="930" y="503" class="size">16</text>
+  <text x="980" y="503" class="ann" dx="22">no BatchNorm, no Dropout</text>
+  <line x1="765" y1="515" x2="765" y2="528" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="640" y="529" width="250" height="34" rx="7" class="lin" stroke-width="1.5"/>
+  <text x="765" y="551" class="layer">Linear 16 → 2</text>
+  <rect x="902" y="534" width="56" height="24" rx="12" class="pill"/><text x="930" y="551" class="size">2</text>
+  <text x="980" y="551" class="ann" dx="22">16×2 + 2 = 34</text>
+  <line x1="765" y1="563" x2="765" y2="576" class="flow-s" marker-end="url(#arrs)"/>
+
+  <rect x="640" y="577" width="250" height="34" rx="7" class="io" stroke-width="1.5"/>
+  <text x="765" y="599" class="layer">Softmax</text>
+  <rect x="902" y="582" width="56" height="24" rx="12" class="pill"/><text x="930" y="599" class="size">2</text>
+  <text x="980" y="599" class="ann" dx="22">P(no CVD), P(CVD)</text>
+
+  <rect x="640" y="645" width="500" height="190" rx="9" fill="#FFF8E1" stroke="#E0B84C" stroke-width="1.4"/>
+  <text x="660" y="675" class="txt" font-weight="700">Why a baseline?</text>
+  <text x="660" y="704" class="txt">• 45× fewer parameters (226 vs 10,306)</text>
+  <text x="660" y="730" class="txt">• No BatchNorm, no Dropout, PyTorch default init</text>
+  <text x="660" y="756" class="txt">• Same test accuracy: 72.83 % vs 72.82 %</text>
+  <text x="660" y="782" class="txt">• So the 11 input features, not the architecture,</text>
+  <text x="674" y="804" class="txt">limit accuracy on this dataset</text>
+
+  <!-- Legend -->
+  <rect x="345" y="881" width="16" height="14" rx="3" class="io" stroke-width="1.3"/><text x="367" y="893" class="note">Input / output</text>
+  <rect x="470" y="881" width="16" height="14" rx="3" class="lin" stroke-width="1.3"/><text x="492" y="893" class="note">Linear</text>
+  <rect x="548" y="881" width="16" height="14" rx="3" class="bn" stroke-width="1.3"/><text x="570" y="893" class="note">BatchNorm</text>
+  <rect x="648" y="881" width="16" height="14" rx="3" class="act" stroke-width="1.3"/><text x="670" y="893" class="note">Activation</text>
+  <rect x="748" y="881" width="16" height="14" rx="3" class="drop" stroke-width="1.3"/><text x="770" y="893" class="note">Dropout</text>
+
+  <line x1="310" y1="870" x2="310" y2="926" class="flow" marker-end="url(#arr)"/>
+  <line x1="890" y1="870" x2="890" y2="926" class="flow" marker-end="url(#arr)"/>
+
+  <!-- ===== 3. Hyperparameters ===== -->
+  <rect x="30" y="930" width="1140" height="320" rx="10" fill="#F7FAFC" stroke="#2D3748" stroke-width="1.5"/>
+  <rect x="30" y="930" width="1140" height="32" rx="10" fill="#2D3748"/><rect x="30" y="946" width="1140" height="16" fill="#2D3748"/>
+  <text x="50" y="951" class="hdr">3 · Hyperparameters and training setup</text>
+
+  <!-- zebra rows -->
+  <rect x="44" y="1029" width="552" height="26" fill="#EDF2F7"/>
+  <rect x="44" y="1081" width="552" height="26" fill="#EDF2F7"/>
+  <rect x="44" y="1133" width="552" height="26" fill="#EDF2F7"/>
+  <rect x="44" y="1185" width="552" height="26" fill="#EDF2F7"/>
+  <rect x="616" y="1029" width="540" height="26" fill="#EDF2F7"/>
+  <rect x="616" y="1081" width="540" height="26" fill="#EDF2F7"/>
+  <rect x="616" y="1133" width="540" height="26" fill="#EDF2F7"/>
+  <rect x="616" y="1185" width="540" height="26" fill="#EDF2F7"/>
+
+  <!-- left half: architecture -->
+  <text x="54" y="992" class="colh">ARCHITECTURE</text>
+  <text x="335" y="992" class="th" fill="#3B3F8F">Paper MLP</text>
+  <text x="500" y="992" class="th" fill="#B5651D">Baseline</text>
+  <line x1="44" y1="1002" x2="596" y2="1002" stroke="#A0AEC0" stroke-width="1"/>
+  <text x="54" y="1021" class="hp">Input features</text><text x="335" y="1021" class="hpv">11</text><text x="500" y="1021" class="hpv">11</text>
+  <text x="54" y="1047" class="hp">Hidden layer sizes</text><text x="335" y="1047" class="hpv">128, 64</text><text x="500" y="1047" class="hpv">16</text>
+  <text x="54" y="1073" class="hp">Output layer</text><text x="335" y="1073" class="hpv">2 + softmax</text><text x="500" y="1073" class="hpv">2 + softmax</text>
+  <text x="54" y="1099" class="hp">Activation</text><text x="335" y="1099" class="hpv">LeakyReLU (slope 0.01)</text><text x="500" y="1099" class="hpv">ReLU</text>
+  <text x="54" y="1125" class="hp">Normalization</text><text x="335" y="1125" class="hpv">BatchNorm after each hidden</text><text x="500" y="1125" class="hpv">none</text>
+  <text x="54" y="1151" class="hp">Dropout</text><text x="335" y="1151" class="hpv">p = 0.24237</text><text x="500" y="1151" class="hpv">none</text>
+  <text x="54" y="1177" class="hp">Weight init</text><text x="335" y="1177" class="hpv">Glorot (Xavier) uniform</text><text x="500" y="1177" class="hpv">PyTorch default</text>
+  <text x="54" y="1203" class="hp">Trainable parameters</text><text x="335" y="1203" class="hpv">10,306</text><text x="500" y="1203" class="hpv">226</text>
+
+  <line x1="606" y1="980" x2="606" y2="1212" stroke="#CBD5E0" stroke-width="1"/>
+
+  <!-- right half: training -->
+  <text x="626" y="992" class="colh">TRAINING</text>
+  <text x="905" y="992" class="th" fill="#3B3F8F">Paper MLP</text>
+  <text x="1075" y="992" class="th" fill="#B5651D">Baseline</text>
+  <line x1="616" y1="1002" x2="1156" y2="1002" stroke="#A0AEC0" stroke-width="1"/>
+  <text x="626" y="1021" class="hp">Optimizer</text><text x="905" y="1021" class="hpv">AdamW</text><text x="1075" y="1021" class="hpv">Adam</text>
+  <text x="626" y="1047" class="hp">Learning rate</text><text x="905" y="1047" class="hpv">0.006771</text><text x="1075" y="1047" class="hpv">0.001</text>
+  <text x="626" y="1073" class="hp">Weight decay</text><text x="905" y="1073" class="hpv">0.000031</text><text x="1075" y="1073" class="hpv">0</text>
+  <text x="626" y="1099" class="hp">Loss</text><text x="905" y="1099" class="hpv">cross-entropy</text><text x="1075" y="1099" class="hpv">cross-entropy</text>
+  <text x="626" y="1125" class="hp">Batch size</text><text x="905" y="1125" class="hpv">128</text><text x="1075" y="1125" class="hpv">128</text>
+  <text x="626" y="1151" class="hp">Max epochs</text><text x="905" y="1151" class="hpv">100</text><text x="1075" y="1151" class="hpv">100</text>
+  <text x="626" y="1177" class="hp">Early stopping</text><text x="905" y="1177" class="hpv">val. accuracy, patience 10</text><text x="1075" y="1177" class="hpv">val. acc., patience 10</text>
+  <text x="626" y="1203" class="hp">Random seed</text><text x="905" y="1203" class="hpv">42</text><text x="1075" y="1203" class="hpv">42</text>
+
+  <text x="54" y="1238" class="note">Paper values: Wang et al., Table 5 (batch 128 inferred). Our choice, not in the paper: max epochs, patience, LeakyReLU slope, seed. Best-epoch weights restored.</text>
+
+  <line x1="355" y1="1250" x2="355" y2="1286" class="flow" marker-end="url(#arr)"/>
+  <line x1="940" y1="1250" x2="940" y2="1286" class="flow" marker-end="url(#arr)"/>
+
+  <g transform="translate(0,180)">
+    <!-- ===== 4a. Evaluation ===== -->
+    <rect x="30" y="1110" width="650" height="200" rx="10" fill="#F7FAFC" stroke="#1C7C6C" stroke-width="1.5"/>
+    <rect x="30" y="1110" width="650" height="32" rx="10" fill="#1C7C6C"/><rect x="30" y="1126" width="650" height="16" fill="#1C7C6C"/>
+    <text x="50" y="1131" class="hdr">4 · Evaluation: test set, 19,206 patients, used once</text>
+    <text x="50" y="1170" class="th left">Model</text>
+    <text x="310" y="1170" class="th">Accuracy</text>
+    <text x="405" y="1170" class="th">Macro F1</text>
+    <text x="500" y="1170" class="th">CVD recall</text>
+    <text x="600" y="1170" class="th">ROC-AUC</text>
+    <line x1="50" y1="1180" x2="660" y2="1180" stroke="#A0AEC0" stroke-width="1"/>
+    <text x="50" y="1203" class="td left" font-weight="600">Paper MLP</text>
+    <text x="310" y="1203" class="td">72.82 %</text>
+    <text x="405" y="1203" class="td">0.7279</text>
+    <text x="500" y="1203" class="td">0.704</text>
+    <text x="600" y="1203" class="td">0.796</text>
+    <line x1="50" y1="1214" x2="660" y2="1214" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="50" y="1237" class="td left" font-weight="600">Baseline MLP</text>
+    <text x="310" y="1237" class="td">72.83 %</text>
+    <text x="405" y="1237" class="td">0.7280</text>
+    <text x="500" y="1237" class="td">0.704</text>
+    <text x="600" y="1237" class="td">0.796</text>
+    <line x1="50" y1="1248" x2="660" y2="1248" stroke="#A0AEC0" stroke-width="1"/>
+    <text x="50" y="1272" class="note">Hardest class: about 30 % of true CVD patients are predicted healthy.</text>
+    <text x="50" y="1294" class="note">The paper reports 78.3 % on CDC diabetes data: a different dataset, not directly comparable.</text>
+
+    <!-- ===== 4b. Saved models ===== -->
+    <rect x="710" y="1110" width="460" height="200" rx="10" fill="#F7FAFC" stroke="#5A4E8C" stroke-width="1.5"/>
+    <rect x="710" y="1110" width="460" height="32" rx="10" fill="#5A4E8C"/><rect x="710" y="1126" width="460" height="16" fill="#5A4E8C"/>
+    <text x="730" y="1131" class="hdr">Saved models: new/models/</text>
+    <text x="730" y="1172" class="mono">paper.pt</text><text x="860" y="1172" class="ann">Paper MLP weights (state_dict)</text>
+    <text x="730" y="1198" class="mono">baseline.pt</text><text x="860" y="1198" class="ann">Baseline MLP weights</text>
+    <text x="730" y="1224" class="mono">scaler.joblib</text><text x="860" y="1224" class="ann">StandardScaler fitted on train</text>
+    <text x="730" y="1250" class="mono">history.json</text><text x="860" y="1250" class="ann">learning curves per epoch</text>
+    <text x="730" y="1286" class="note">First app run trains and saves (≈ 20 s); later runs load (≈ 3 s).</text>
+
+    <line x1="940" y1="1310" x2="940" y2="1346" class="flow" marker-end="url(#arr)"/>
+
+    <!-- ===== 5. Streamlit app ===== -->
+    <rect x="30" y="1350" width="1140" height="190" rx="10" fill="#FFF8FA" stroke="#B83B5E" stroke-width="1.5"/>
+    <rect x="30" y="1350" width="1140" height="32" rx="10" fill="#B83B5E"/><rect x="30" y="1366" width="1140" height="16" fill="#B83B5E"/>
+    <text x="50" y="1371" class="hdr">5 · Streamlit app: new/streamlit_app.py</text>
+    <text x="50" y="1408" class="txt" font-weight="700">Inference ("Try the models" page)</text>
+
+    <rect x="50" y="1420" width="190" height="44" rx="8" fill="#FFFFFF" stroke="#B83B5E" stroke-width="1.3"/>
+    <text x="145" y="1447" class="body">Patient form · 11 inputs</text>
+    <rect x="277" y="1420" width="190" height="44" rx="8" fill="#FFFFFF" stroke="#B83B5E" stroke-width="1.3"/>
+    <text x="372" y="1447" class="body">Range checks → warnings</text>
+    <rect x="504" y="1420" width="190" height="44" rx="8" fill="#FFFFFF" stroke="#B83B5E" stroke-width="1.3"/>
+    <text x="599" y="1447" class="body">StandardScaler (saved)</text>
+    <rect x="731" y="1420" width="190" height="44" rx="8" fill="#FFFFFF" stroke="#B83B5E" stroke-width="1.3"/>
+    <text x="826" y="1447" class="body">Paper MLP + Baseline</text>
+    <rect x="958" y="1420" width="190" height="44" rx="8" fill="#FFFFFF" stroke="#B83B5E" stroke-width="1.3"/>
+    <text x="1053" y="1447" class="body">P(CVD) + what-if BP curve</text>
+    <line x1="242" y1="1442" x2="273" y2="1442" class="flow" marker-end="url(#arr)"/>
+    <line x1="469" y1="1442" x2="500" y2="1442" class="flow" marker-end="url(#arr)"/>
+    <line x1="696" y1="1442" x2="727" y2="1442" class="flow" marker-end="url(#arr)"/>
+    <line x1="923" y1="1442" x2="954" y2="1442" class="flow" marker-end="url(#arr)"/>
+
+    <text x="50" y="1500" class="txt"><tspan font-weight="700">Pages: </tspan>Overview · Data explorer · Try the models · Results (metrics, confusion matrices, learning curves) · Paper vs ours</text>
+    <text x="50" y="1524" class="note">Educational demo. Not a medical device and not medical advice.</text>
+  </g>
+</svg>
